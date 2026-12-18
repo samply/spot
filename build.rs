@@ -14,11 +14,11 @@ fn version() -> String {
 }
 
 fn main() {
-    build_data::set_GIT_COMMIT_SHORT();
-    build_data::set_GIT_DIRTY();
+    build_data::set_GIT_COMMIT_SHORT().unwrap();
+    build_data::set_GIT_DIRTY().unwrap();
     build_data::set_BUILD_DATE();
     build_data::set_BUILD_TIME();
-    build_data::no_debug_rebuilds();
+    build_data::no_debug_rebuilds().unwrap();
     println!(
         "cargo:rustc-env=SAMPLY_USER_AGENT=Samply.Spot/{}",
         version()
