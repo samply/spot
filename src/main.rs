@@ -261,7 +261,7 @@ async fn handle_listen_to_beam_tasks(
     if sender.is_none() && CONFIG.log_file.is_some() {
         warn!("Logging is enabled but no log sender found for logging results.");
     }
-    let stream = SseStream::from_byte_stream(resp.bytes_stream()).and_then(move |event| {
+    let stream = SseStream::from_bytes_stream(resp.bytes_stream()).and_then(move |event| {
         let sender = sender.clone();
         async move {
             if event.retry.is_some() && event.data.is_none() {
